@@ -1,0 +1,98 @@
+HTML
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <!-- QR Library -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f5f5;
+        }
+
+        #reader {
+            margin: auto;
+            width: 300px;
+        }
+
+        #message {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Welcome {{ roll }} 🎉</h2>
+
+<p>Click button to start QR scanner:</p>
+
+<button onclick="startScanner()">Start Scanner</button>
+
+<div id="reader"></div>
+
+<p id="message">Waiting...</p>
+
+<a href="/logout"><button>Logout</button></a>
+
+<script>
+function startScanner() {
+
+    var roll = "{{ roll }}";
+    var scanned = false;
+
+    if (typeof Html5Qrcode === "undefined") {
+        document.getElementById("message").innerText = "QR Library not loaded ❌";
+        return;
+    }
+
+    var html5Qrcode = new Html5Qrcode("reader");
+
+    html5Qrcode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 250 },
+
+        function(decodedText) {
+
+            if (scanned) return;
+            scanned = true;
+
+            document.getElementById("message").innerText = "QR Scanned: " + decodedText;
+
+            html5Qrcode.stop().then(function () {
+
+                fetch('/mark_attendance', {
+                    method: 'POST',
+                    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+                    body: "roll=" + encodeURIComponent(roll) + "&qr_code=" + encodeURIComponent(decodedText)
+                })
+                .then(function(res) { return res.text(); })
+                .then(function(data) {
+                    document.getElementById("message").innerText = data;
+                });
+
+            });
+
+        },
+
+        function(error) {
+            // ignore errors
+        }
+
+    ).catch(function(err) {
+        document.getElementById("message").innerText = "Camera error ❌";
+    });
+}
+</script>
+
+</body>
+</html>

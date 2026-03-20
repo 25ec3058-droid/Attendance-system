@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance List</title>
+</head>
+<body>
+
+<h2>Attendance Records 📋</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Roll Number</th>
+        <th>QR Code</th>
+        <th>Time</th>
+    </tr>
+
+    {% for roll, info in data.items() %}
+    <tr>
+        <td>{{ roll }}</td>
+        <td>{{ info.qr }}</td>
+        <td>{{ info.time }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

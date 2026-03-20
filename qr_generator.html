@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Panel</title>
+
+    <!-- QR Generator Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f5f5;
+        }
+
+        #qrcode {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Teacher Panel 👨‍🏫</h2>
+
+<!-- Generate QR -->
+<button onclick="generateQR()">Generate QR</button>
+
+<!-- View Attendance -->
+<a href="/view_attendance">
+    <button>View Attendance</button>
+</a>
+
+<!-- Logout -->
+<a href="/logout">
+    <button>Logout</button>
+</a>
+
+<div id="qrcode"></div>
+
+<script>
+function generateQR() {
+
+    // Unique QR (based on time)
+    let code = "CLASS_" + new Date().getTime();
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    QRCode.toCanvas(code, function (error, canvas) {
+        if (error) console.error(error);
+        document.getElementById("qrcode").appendChild(canvas);
+    });
+}
+</script>
+
+</body>
+</html>
